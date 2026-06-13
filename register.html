@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - BookStore</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .dark-mode .auth-card {
+      background: var(--dark-card);
+      color: var(--text-light);
+    }
+
+    .auth-header {
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .dark-mode .auth-header {
+      border-bottom-color: #555;
+    }
+
+    .auth-header h1 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-header p {
+      color: #666;
+      margin: 0;
+    }
+
+    .dark-mode .auth-header p {
+      color: #bbb;
+    }
+
+    .auth-body {
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      pointer-events: none;
+    }
+
+    .input-icon input {
+      padding-left: 40px;
+    }
+
+    .form-check-label {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .password-strength {
+      height: 5px;
+      border-radius: 3px;
+      margin-top: 5px;
+      transition: all 0.3s ease;
+      background: #ddd;
+    }
+
+    .password-strength.weak {
+      background: #dc3545;
+      width: 33%;
+    }
+
+    .password-strength.medium {
+      background: #ffc107;
+      width: 66%;
+    }
+
+    .password-strength.strong {
+      background: #28a745;
+      width: 100%;
+    }
+
+    .auth-footer {
+      padding: 1.5rem 2rem;
+      text-align: center;
+      border-top: 2px solid #f0f0f0;
+      background: #f8f9fa;
+    }
+
+    .dark-mode .auth-footer {
+      border-top-color: #555;
+      background: #1a1a1a;
+    }
+
+    .auth-footer a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container-fluid container-custom">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-book"></i> BookStore
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="books.html">Books</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="cart.html">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="badge bg-danger cart-count" style="display: none;">0</span>
+            </a>
+          </li>
+          <li class="nav-item navbar-right">
+            <a class="nav-link active" href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Register Page -->
+  <div class="auth-page">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+          <div class="auth-card">
+            <!-- Header -->
+            <div class="auth-header">
+              <h1><i class="fas fa-user-plus"></i> Create Account</h1>
+              <p>Join our BookStore community today</p>
+            </div>
+
+            <!-- Body -->
+            <div class="auth-body">
+              <!-- Error Messages -->
+              <div id="registerErrors"></div>
+
+              <!-- Register Form -->
+              <form id="registerForm">
+                <!-- Full Name -->
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <div class="input-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="fullName" class="form-control" placeholder="John Doe"
+                      data-validate="required" required>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <div class="input-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" class="form-control" placeholder="your@email.com"
+                      data-validate="email" required>
+                  </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <div class="input-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" class="form-control"
+                      placeholder="Min 6 chars, 1 uppercase, 1 number" data-validate="password" required>
+                  </div>
+                  <div class="password-strength" id="strengthMeter"></div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                  <label class="form-label">Confirm Password</label>
+                  <div class="input-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmPassword" class="form-control"
+                      placeholder="Confirm your password" data-validate="required" required>
+                  </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                  <label class="form-check-label" for="agreeTerms">
+                    I agree to the <a href="#" style="color: var(--primary-color);">Terms & Conditions</a> and
+                    <a href="#" style="color: var(--primary-color);">Privacy Policy</a>
+                  </label>
+                </div>
+
+                <!-- Register Button -->
+                <button type="submit" class="btn btn-primary w-100 mb-3" style="padding: 12px;">
+                  <i class="fas fa-user-plus"></i> Create Account
+                </button>
+              </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="auth-footer">
+              <p class="mb-0">
+                Already have an account? <a href="login.html">Sign in here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/form-validation.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Check password strength
+    document.getElementById('regPassword')?.addEventListener('input', function () {
+      const password = this.value;
+      const meter = document.getElementById('strengthMeter');
+
+      let strength = 'weak';
+      if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[!@#$%]/.test(password)) {
+        strength = 'strong';
+      } else if (password.length >= 6 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+        strength = 'medium';
+      }
+
+      meter.className = 'password-strength ' + strength;
+    });
+
+    // Handle register form submission
+    document.getElementById('registerForm')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const validation = validateRegisterForm();
+
+      if (!validation.valid) {
+        displayFormErrors(validation.errors, 'registerErrors');
+        return;
+      }
+
+      clearFormErrors('registerErrors');
+
+      const fullName = document.getElementById('fullName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+
+      handleRegister(fullName, email, password);
+    });
+  </script>
+</body>
+
+</html>

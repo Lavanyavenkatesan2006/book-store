@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookStore - Home</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .feature-box {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 10px;
+      background-color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode .feature-box {
+      background-color: var(--dark-card);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .feature-box i {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .stats {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 3rem 0;
+      margin: 3rem 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .testimonial-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      margin-bottom: 2rem;
+    }
+
+    .dark-mode .testimonial-card {
+      background-color: var(--dark-card);
+    }
+
+    .testimonial-card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .rating-stars {
+      color: var(--warning-color);
+      margin-bottom: 1rem;
+    }
+
+    .newsletter-section {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 3rem 0;
+      border-radius: 10px;
+      margin: 3rem 0;
+    }
+
+    .trending-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: var(--danger-color);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container-fluid container-custom">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-book"></i> BookStore
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="books.html">Books</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="cart.html">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="badge bg-danger cart-count" style="display: none;">0</span>
+            </a>
+          </li>
+          <li class="nav-item navbar-right">
+            <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container container-custom text-white">
+      <h1><i class="fas fa-book"></i> Welcome to BookStore</h1>
+      <p>Discover millions of books and start reading today</p>
+      <a href="books.html" class="btn btn-light btn-lg">
+        <i class="fas fa-search"></i> Browse Books
+      </a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-5">
+    <div class="container container-custom">
+      <h2 class="section-title text-center mb-5">Why Choose Us?</h2>
+      <div class="row g-4">
+        <div class="col-md-3 col-6">
+          <div class="feature-box">
+            <i class="fas fa-book-open"></i>
+            <h5>Huge Selection</h5>
+            <p>Over 20+ different books across multiple genres</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="feature-box">
+            <i class="fas fa-truck"></i>
+            <h5>Fast Delivery</h5>
+            <p>Quick and reliable shipping to your doorstep</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="feature-box">
+            <i class="fas fa-lock"></i>
+            <h5>Secure Payment</h5>
+            <p>100% safe and encrypted transactions</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="feature-box">
+            <i class="fas fa-headset"></i>
+            <h5>24/7 Support</h5>
+            <p>Always here to help with any questions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="container container-custom">
+      <div class="row text-center">
+        <div class="col-md-4">
+          <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <p>Books Available</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-item">
+            <div class="stat-number">1000+</div>
+            <p>Happy Customers</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <p>Authors</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Books Section -->
+  <section class="py-5">
+    <div class="container container-custom">
+      <h2 class="section-title">Featured Books</h2>
+      <div id="featuredBooks" class="row g-4"></div>
+      <div class="text-center mt-5">
+        <a href="books.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-book"></i> View All Books
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-5 bg-light">
+    <div class="container container-custom">
+      <h2 class="section-title mb-5">What Our Customers Say</h2>
+      <div class="row">
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <p>"Amazing selection and fast delivery. Will definitely order again!"</p>
+            <h6 class="text-primary">- Sarah Johnson</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <p>"Great prices and excellent customer service. Highly recommended!"</p>
+            <h6 class="text-primary">- Michael Chen</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <p>"Found exactly what I was looking for. Perfect shopping experience!"</p>
+            <h6 class="text-primary">- Emily Davis</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter-section">
+    <div class="container container-custom">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h3 class="mb-3">Subscribe to Our Newsletter</h3>
+          <p>Get the latest book releases, reviews, and exclusive offers delivered to your inbox.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="d-flex gap-2">
+            <input type="email" class="form-control" placeholder="Enter your email" id="newsletterEmail"
+              required>
+            <button type="submit" class="btn btn-dark">
+              <i class="fas fa-envelope"></i> Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container container-custom">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <h5><i class="fas fa-book"></i> BookStore</h5>
+          <p>Your one-stop destination for all your reading needs. Discover, read, and enjoy thousands of books
+            online.</p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Customer Service</h5>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-sm btn-primary"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="btn btn-sm btn-info"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn btn-sm btn-danger"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="btn btn-sm btn-secondary"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 BookStore. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms &
+          Conditions</a></p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Load featured books on home page
+    async function loadFeaturedBooks() {
+      await loadBooks();
+      const featured = allBooks.slice(0, 4);
+      const container = document.getElementById('featuredBooks');
+      container.innerHTML = featured.map(book => generateBookCard(book)).join('');
+    }
+
+    // Newsletter subscription
+    document.querySelector('form.d-flex')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value;
+      if (subscribeNewsletter(email)) {
+        document.getElementById('newsletterEmail').value = '';
+      }
+    });
+
+    // Load featured books
+    document.addEventListener('DOMContentLoaded', loadFeaturedBooks);
+  </script>
+</body>
+
+</html>

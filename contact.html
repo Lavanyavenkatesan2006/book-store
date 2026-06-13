@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - BookStore</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .contact-info-box {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 10px;
+      background-color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode .contact-info-box {
+      background-color: var(--dark-card);
+    }
+
+    .contact-info-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-info-box i {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info-box h5 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form-section {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .dark-mode .contact-form-section {
+      background-color: var(--dark-card);
+    }
+
+    .form-group-custom {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group-custom label {
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .form-group-custom textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container-fluid container-custom">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-book"></i> BookStore
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="books.html">Books</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link active" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="cart.html">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="badge bg-danger cart-count" style="display: none;">0</span>
+            </a>
+          </li>
+          <li class="nav-item navbar-right">
+            <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container container-custom text-white">
+      <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+      <p>We'd love to hear from you. Get in touch with us anytime.</p>
+    </div>
+  </section>
+
+  <!-- Contact Info Boxes -->
+  <section class="py-5">
+    <div class="container container-custom">
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="contact-info-box">
+            <i class="fas fa-map-marker-alt"></i>
+            <h5>Address</h5>
+            <p>123 Book Street<br>Reading City, RC 12345<br>United States</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="contact-info-box">
+            <i class="fas fa-phone"></i>
+            <h5>Phone</h5>
+            <p>
+              <a href="tel:+1234567890" style="color: inherit; text-decoration: none;">
+                +1 (234) 567-890
+              </a>
+              <br>
+              <a href="tel:+0987654321" style="color: inherit; text-decoration: none;">
+                +0 (98) 765-4321
+              </a>
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="contact-info-box">
+            <i class="fas fa-envelope"></i>
+            <h5>Email</h5>
+            <p>
+              <a href="mailto:support@bookstore.com" style="color: inherit; text-decoration: none;">
+                support@bookstore.com
+              </a>
+              <br>
+              <a href="mailto:info@bookstore.com" style="color: inherit; text-decoration: none;">
+                info@bookstore.com
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="py-5 bg-light">
+    <div class="container container-custom">
+      <h2 class="section-title mb-5">Send us a Message</h2>
+
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="contact-form-section">
+            <!-- Error Messages -->
+            <div id="contactErrors"></div>
+
+            <!-- Contact Form -->
+            <form id="contactForm">
+              <div class="row">
+                <!-- Name -->
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label for="contactName">Full Name</label>
+                    <input type="text" id="contactName" class="form-control" placeholder="Your Name"
+                      data-validate="required" required>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label for="contactEmail">Email Address</label>
+                    <input type="email" id="contactEmail" class="form-control" placeholder="your@email.com"
+                      data-validate="email" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subject -->
+              <div class="form-group-custom">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" class="form-control" placeholder="What is this about?"
+                  data-validate="required" required>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group-custom">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" class="form-control" placeholder="Your message..."
+                  data-validate="required" required></textarea>
+              </div>
+
+              <!-- Attachment -->
+              <div class="form-group-custom">
+                <label for="contactAttachment">Attach File (Optional)</label>
+                <input type="file" id="contactAttachment" class="form-control" accept=".pdf,.doc,.docx,.jpg,.png">
+                <small class="text-muted d-block mt-2">Max file size: 5MB. Allowed: PDF, DOC, JPG, PNG</small>
+              </div>
+
+              <!-- Subscribe Checkbox -->
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="subscribeNewsletter">
+                <label class="form-check-label" for="subscribeNewsletter">
+                  Subscribe to our newsletter for updates and offers
+                </label>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary btn-lg w-100">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+
+            <!-- Response Message -->
+            <div id="contactResponse" style="display: none;" class="mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section (Placeholder) -->
+  <section class="py-5">
+    <div class="container container-custom">
+      <h2 class="section-title mb-4">Visit Us</h2>
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+        <i class="fas fa-map" style="font-size: 4rem; margin-right: 1rem;"></i>
+        Google Maps Integration Coming Soon
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-5 bg-light">
+    <div class="container container-custom">
+      <h2 class="section-title mb-5">Frequently Asked Questions</h2>
+
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq1">
+              How can I track my order?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              You can track your order using the order ID provided in your confirmation email. Simply enter it on our
+              'Track Order' page to get real-time updates.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq2">
+              What is your return policy?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              We offer a 30-day return policy on all books. Items must be in unused condition with original packaging.
+              Contact our support team to initiate a return.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq3">
+              Do you offer international shipping?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes! We ship to over 100 countries worldwide. Shipping costs and delivery times vary by location. You can
+              check shipping options at checkout.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faq4">
+              How can I become a member?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Simply create an account on our website by clicking the 'Register' button. It's free and only takes a few
+              minutes. Members enjoy exclusive discounts and early access to new releases.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container container-custom">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <h5><i class="fas fa-book"></i> BookStore</h5>
+          <p>Your one-stop destination for all your reading needs. Discover, read, and enjoy thousands of books
+            online.</p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Customer Service</h5>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-sm btn-primary"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="btn btn-sm btn-info"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn btn-sm btn-danger"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="btn btn-sm btn-secondary"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 BookStore. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms &
+          Conditions</a></p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/form-validation.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Handle contact form submission
+    document.getElementById('contactForm')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const validation = validateContactForm();
+
+      if (!validation.valid) {
+        displayFormErrors(validation.errors, 'contactErrors');
+        return;
+      }
+
+      clearFormErrors('contactErrors');
+
+      const formData = {
+        name: document.getElementById('contactName').value,
+        email: document.getElementById('contactEmail').value,
+        subject: document.getElementById('contactSubject').value,
+        message: document.getElementById('contactMessage').value,
+        subscribe: document.getElementById('subscribeNewsletter').checked
+      };
+
+      handleContactSubmit(formData);
+
+      // Reset form
+      this.reset();
+
+      // Reset file input visual feedback
+      document.getElementById('contactAttachment').value = '';
+    });
+  </script>
+</body>
+
+</html>

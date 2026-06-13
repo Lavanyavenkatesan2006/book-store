@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - BookStore</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quantity-selector button {
+      padding: 5px 10px;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode .quantity-selector button {
+      background: var(--dark-bg);
+      border-color: #555;
+    }
+
+    .quantity-selector button:hover {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .quantity-selector input {
+      width: 60px;
+      text-align: center;
+      border: 1px solid #ddd;
+      padding: 5px;
+    }
+
+    .dark-mode .quantity-selector input {
+      background: var(--dark-bg);
+      border-color: #555;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container-fluid container-custom">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-book"></i> BookStore
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="books.html">Books</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link active" href="cart.html">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="badge bg-danger cart-count" style="display: none;">0</span>
+            </a>
+          </li>
+          <li class="nav-item navbar-right">
+            <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container container-custom text-white">
+      <h1><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+      <p>Review and manage your selected books</p>
+    </div>
+  </section>
+
+  <!-- Cart Content -->
+  <section class="py-5">
+    <div class="container container-custom">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div id="cartItems"></div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="col-lg-4">
+          <div class="cart-summary">
+            <h3 class="mb-4">Order Summary</h3>
+
+            <!-- Coupon -->
+            <div class="mb-4">
+              <label class="form-label">Coupon Code</label>
+              <div class="input-group">
+                <input type="text" id="couponInput" class="form-control" placeholder="Enter code">
+                <button class="btn btn-primary" onclick="applyCouponCode()">Apply</button>
+              </div>
+              <small class="text-muted d-block mt-2">Try: SAVE10, SAVE20, SUMMER50, WELCOME15</small>
+            </div>
+
+            <!-- Summary Rows -->
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Discount:</span>
+              <span id="discount" class="text-success">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping:</span>
+              <span id="shipping">$5.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total:</span>
+              <span id="total">$0.00</span>
+            </div>
+
+            <!-- Checkout -->
+            <button class="btn btn-primary w-100 mb-2" onclick="proceedToCheckout()">
+              <i class="fas fa-credit-card"></i> Proceed to Checkout
+            </button>
+            <a href="books.html" class="btn btn-secondary w-100">
+              <i class="fas fa-shopping-bag"></i> Continue Shopping
+            </a>
+
+            <!-- Trust Badges -->
+            <div class="mt-4 p-3 bg-light rounded">
+              <p class="mb-0"><i class="fas fa-lock text-success"></i> Secure Checkout</p>
+              <p class="mb-0"><i class="fas fa-shield-alt text-success"></i> Buyer Protection</p>
+              <p class="mb-0"><i class="fas fa-truck text-success"></i> Free Shipping on Orders $50+</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container container-custom">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <h5><i class="fas fa-book"></i> BookStore</h5>
+          <p>Your one-stop destination for all your reading needs. Discover, read, and enjoy thousands of books
+            online.</p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Customer Service</h5>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-sm btn-primary"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="btn btn-sm btn-info"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn btn-sm btn-danger"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="btn btn-sm btn-secondary"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 BookStore. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms &
+          Conditions</a></p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let currentDiscount = 0;
+
+    // Display cart items
+    function displayCart() {
+      const cart = getCart();
+      const container = document.getElementById('cartItems');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Your cart is empty</h3>
+            <p>Start shopping and add some books to your cart!</p>
+            <a href="books.html" class="btn btn-primary mt-3">
+              <i class="fas fa-book"></i> Browse Books
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="row align-items-center">
+            <div class="col-auto">
+              <div class="cart-item-image">
+                <i class="fas fa-book"></i>
+              </div>
+            </div>
+            <div class="col">
+              <h5 class="mb-1">${item.title}</h5>
+              <p class="text-muted mb-2">by ${item.author}</p>
+              <p class="mb-0">
+                <span class="badge badge-primary">${item.category}</span>
+                <span class="ms-2 text-primary font-weight-bold">${formatPrice(item.price)}</span>
+              </p>
+            </div>
+            <div class="col-auto">
+              <div class="quantity-selector">
+                <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <input type="number" value="${item.quantity}" min="1" max="10"
+                  onchange="updateQuantity(${item.id}, this.value)">
+                <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-auto text-end">
+              <p class="mb-2 font-weight-bold">${formatPrice(item.price * item.quantity)}</p>
+              <button class="btn btn-sm btn-danger" onclick="removeItem(${item.id})">
+                <i class="fas fa-trash"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      updateCartSummary();
+    }
+
+    // Update item quantity
+    function updateQuantity(bookId, quantity) {
+      const qty = parseInt(quantity);
+      if (isNaN(qty) || qty < 1) {
+        removeFromCart(bookId);
+        displayCart();
+        return;
+      }
+      updateCartQuantity(bookId, qty);
+      displayCart();
+    }
+
+    // Remove item
+    function removeItem(bookId) {
+      removeFromCart(bookId);
+      displayCart();
+    }
+
+    // Update cart summary
+    function updateCartSummary() {
+      const subtotal = getCartTotal();
+      const shippingCost = subtotal > 50 ? 0 : 5;
+      const discount = (subtotal * currentDiscount);
+      const total = subtotal - discount + shippingCost;
+
+      document.getElementById('subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('discount').textContent = formatPrice(discount);
+      document.getElementById('shipping').textContent = subtotal > 50 ? 'FREE' : formatPrice(shippingCost);
+      document.getElementById('total').textContent = formatPrice(total);
+    }
+
+    // Apply coupon code
+    function applyCouponCode() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (!code) {
+        showWarning('Please enter a coupon code');
+        return;
+      }
+
+      const discountPercent = applyCoupon(code);
+      if (discountPercent > 0) {
+        currentDiscount = discountPercent;
+        document.getElementById('couponInput').value = '';
+        updateCartSummary();
+      }
+    }
+
+    // Proceed to checkout
+    function proceedToCheckout() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        showWarning('Your cart is empty');
+        return;
+      }
+
+      if (!isLoggedIn()) {
+        if (confirm('You need to be logged in to checkout. Redirect to login?')) {
+          window.location.href = 'login.html';
+        }
+        return;
+      }
+
+      // Create order modal
+      const modal = new bootstrap.Modal(document.createElement('div'));
+      showSuccess('Order placed successfully! Thank you for your purchase.');
+      setTimeout(() => {
+        clearCart();
+        window.location.href = 'index.html';
+      }, 2000);
+    }
+
+    // Listen for cart updates
+    window.addEventListener('cartUpdated', displayCart);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      displayCart();
+    });
+  </script>
+</body>
+
+</html>

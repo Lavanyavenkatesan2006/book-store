@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories - BookStore</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .category-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 250px;
+      display: flex;
+      align-items: flex-end;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .category-card:hover {
+      transform: scale(1.05);
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .category-card:hover::before {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .category-card-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      padding: 2rem;
+      width: 100%;
+      text-align: center;
+    }
+
+    .category-card-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .category-card-count {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container-fluid container-custom">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-book"></i> BookStore
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="books.html">Books</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="categories.html">Categories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="cart.html">
+              <i class="fas fa-shopping-cart"></i> Cart
+              <span class="badge bg-danger cart-count" style="display: none;">0</span>
+            </a>
+          </li>
+          <li class="nav-item navbar-right">
+            <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container container-custom text-white">
+      <h1><i class="fas fa-th"></i> Book Categories</h1>
+      <p>Browse our books by category and find your next favorite read</p>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="py-5">
+    <div class="container container-custom">
+      <div class="row g-4" id="categoriesGrid">
+        <div class="text-center py-5 w-100">
+          <div class="spinner"></div>
+          <p>Loading categories...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Details Modal -->
+  <div class="modal fade" id="categoryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="categoryModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="categoryBooks" class="row g-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container container-custom">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <h5><i class="fas fa-book"></i> BookStore</h5>
+          <p>Your one-stop destination for all your reading needs. Discover, read, and enjoy thousands of books
+            online.</p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Customer Service</h5>
+          <ul>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-sm btn-primary"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="btn btn-sm btn-info"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn btn-sm btn-danger"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="btn btn-sm btn-secondary"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 BookStore. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms &
+          Conditions</a></p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Category colors
+    const categoryColors = {
+      'Classic': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      'Fantasy': 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      'Science Fiction': 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      'Dystopian': 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+      'Romance': 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+      'Thriller': 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+      'Contemporary': 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+      'Non-Fiction': 'linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%)',
+      'Historical': 'linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)'
+    };
+
+    // Load categories
+    async function loadCategories() {
+      await loadBooks();
+      const categories = getCategories();
+      const grid = document.getElementById('categoriesGrid');
+
+      grid.innerHTML = categories.map(category => {
+        const bookCount = allBooks.filter(b => b.category === category).length;
+        return `
+          <div class="col-md-4 col-sm-6">
+            <div class="category-card" style="background: ${categoryColors[category] || getBookImage(category)};" 
+              data-category="${category}" data-bs-toggle="modal" data-bs-target="#categoryModal">
+              <div class="category-card-content">
+                <div class="category-card-title">${category}</div>
+                <div class="category-card-count">${bookCount} books</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Add click handlers
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', function () {
+          const category = this.dataset.category;
+          showCategoryBooks(category);
+        });
+      });
+    }
+
+    // Show category books
+    function showCategoryBooks(category) {
+      const books = allBooks.filter(b => b.category === category);
+      document.getElementById('categoryModalTitle').textContent = category + ' (' + books.length + ' books)';
+      document.getElementById('categoryBooks').innerHTML = books.map(book => generateBookCard(book)).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCategories);
+  </script>
+</body>
+
+</html>
